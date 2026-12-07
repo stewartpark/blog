@@ -8,7 +8,7 @@
     <title>What is the Convex Hull Trick? | Stewart Park's Blog</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
     <style>
       :root {
         --bg: #FCFBF8; --side: #FFFFFF; --ink: #201E1B; --muted: #6F6A61;
@@ -50,7 +50,10 @@
     </style>
     
 <script>
-  window.MathJax = { tex: { inlineMath: [['$', '$']] } };
+  window.MathJax = {
+    tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+    options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+  };
 </script>
 <script id="MathJax-script" async
         src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"
@@ -58,33 +61,90 @@
         crossorigin="anonymous"></script>
 <link rel="stylesheet" type="text/css" href="/assets/pygments.css" />
 <style>
+  /* ---- post header card ---- */
   .posthead { border-radius: 14px; overflow: hidden; position: relative; color: #fff; box-shadow: var(--card-shadow); }
   .posthead .cover { width: 100%; height: 260px; object-fit: cover; display: block; }
   .posthead .overlay { position: absolute; inset: 0; background: var(--scrim); display: flex; flex-direction: column; justify-content: flex-end; padding: 22px 26px; }
   .posthead h1 { font-family: Newsreader, Georgia, serif; font-size: 30px; font-weight: 600; line-height: 1.2; margin: 0; text-shadow: 0 1px 10px rgba(0,0,0,.4); }
   .posthead .pmeta { font-size: 12.5px; opacity: .85; margin-top: 8px; }
+
+  /* ---- notebook body ---- */
   .notebook { margin-top: 34px; font-size: 15.5px; line-height: 1.65; }
-  .notebook .cell { margin-bottom: 18px; }
+  .notebook .cell { margin-bottom: 20px; }
+
+  /* input/output layout */
   .cell .input, .cell .output_area { display: flex; flex-wrap: nowrap; }
-  .cell .prompt { flex-basis: 70px; min-width: 70px; text-align: right; padding-right: 10px; font-family: monospace; }
+  .cell .prompt { flex-basis: 64px; min-width: 64px; text-align: right; padding-right: 14px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; line-height: 1.6; color: var(--muted); user-select: none; }
   .cell .inner_cell { flex-basis: auto; width: 100%; min-width: 0; }
+  .cell .input .prompt { color: var(--accent); padding-top: 13px; }
+  .cell .output_area .prompt { color: #C2410C; padding-top: 2px; }
   .cell .output_html { width: auto; }
-  .cell .input .prompt { color: #303F9F; }
-  .cell .output_area .prompt { color: #D84315; }
-  .cell .output_svg svg { max-width: 100%; }
+  .cell .output_svg svg { max-width: 100%; height: auto; }
+
+  /* code cells — one box on .highlight only (.input_area is a bare wrapper) */
+  .notebook .input_area { min-width: 0; }
+  .notebook .highlight { background: var(--code-bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; }
+  .notebook .highlight pre { margin: 0; line-height: 1.6; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13.5px; overflow-x: auto; }
+  .notebook pre::-webkit-scrollbar { height: 8px; }
+  .notebook pre::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  .notebook .traceback pre { color: #B3261E; }
+
+  /* stdout / plain text outputs */
+  .notebook .output_text, .notebook .output_stdin { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13px; line-height: 1.55; }
+  .notebook .output_text pre, .notebook .StdStream { margin: 6px 0; }
+
+  /* markdown text cells */
+  .notebook .text_cell { line-height: 1.7; }
+  .notebook .text_cell p { margin: 0 0 14px; }
+  .notebook .text_cell h1, .notebook .text_cell h2, .notebook .text_cell h3 {
+    font-family: Newsreader, Georgia, serif; font-weight: 600; letter-spacing: -.01em;
+    margin: 30px 0 12px; line-height: 1.25;
+  }
+  .notebook .text_cell h1 { font-size: 27px; }
+  .notebook .text_cell h2 { font-size: 22px; }
+  .notebook .text_cell h3 { font-size: 18px; }
+  .notebook .text_cell ul, .notebook .text_cell ol { margin: 0 0 14px; padding-left: 26px; }
+  .notebook .text_cell li { margin: 5px 0; }
+  .notebook .text_cell li::marker { color: var(--accent); }
+  .notebook .text_cell a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  .notebook .text_cell a:hover { text-decoration-thickness: 2px; }
+  .notebook .text_cell code {
+    font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .87em;
+    background: var(--code-bg); border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px;
+  }
+  .notebook .text_cell blockquote { margin: 14px 0; padding: 4px 18px; border-left: 3px solid var(--accent); color: var(--muted); }
+  .notebook .text_cell hr { border: 0; border-top: 1px solid var(--border); margin: 26px 0; }
+  .notebook .anchor-link { opacity: 0; margin-left: 8px; text-decoration: none; color: var(--muted); font-size: .75em; transition: opacity .15s; }
+  .notebook .text_cell h1:hover .anchor-link, .notebook .text_cell h2:hover .anchor-link, .notebook .text_cell h3:hover .anchor-link { opacity: .55; }
+
+  /* pandas tables */
+  .notebook table { border-collapse: separate; border-spacing: 0; font-size: 13.5px; margin: 14px 0; border: 1px solid var(--border); border-radius: 10px; }
+  .notebook th, .notebook td { border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); padding: 6px 12px; }
+  .notebook th:last-child, .notebook td:last-child { border-right: 0; }
+  .notebook tbody tr:last-child td { border-bottom: 0; }
+  .notebook thead th:first-child { border-top-left-radius: 9px; }
+  .notebook thead th:last-child { border-top-right-radius: 9px; }
+  .notebook tbody tr:last-child td:first-child { border-bottom-left-radius: 9px; }
+  .notebook tbody tr:last-child td:last-child { border-bottom-right-radius: 9px; }
+  .notebook thead th { background: var(--code-bg); font-weight: 600; }
+  .notebook tbody tr:nth-child(even) { background: rgba(32,30,27,.025); }
+  .notebook tbody tr:hover { background: rgba(58,85,217,.06); }
+
+  /* figures / images / svg */
+  .notebook img { max-width: 100%; height: auto; border-radius: 8px; }
+  .notebook .output_svg { margin: 8px 0; }
+
+  /* hidden-cell tags */
   .celltag_hidden { display: none; }
   .celltag_input_hidden > .input { display: none; }
   .celltag_output_hidden > .output_wrapper { display: none; }
-  /* pandas tables — styled in CSS, no jQuery/bootstrap hack needed */
-  .notebook table { border-collapse: collapse; font-size: 13.5px; margin: 10px 0; }
-  .notebook th, .notebook td { border: 1px solid var(--border); padding: 5px 12px; }
-  .notebook thead th { background: var(--code-bg); font-weight: 600; }
-  .notebook tbody tr:nth-child(even) { background: rgba(32,30,27,.03); }
-  .notebook tbody tr:hover { background: rgba(58,85,217,.06); }
-  #disqus_thread { margin: 34px 0; }
+
+  /* comments */
+  #disqus_thread { margin: 40px 0 10px; }
   @media (max-width: 900px) {
     .posthead .cover { height: 190px; }
     .posthead h1 { font-size: 24px; }
+    .cell .prompt { flex-basis: 44px; min-width: 44px; padding-right: 10px; }
   }
 </style>
 
