@@ -1,13 +1,15 @@
 {% extends "layout.html" %}
 
+{% block title %}{% if current_tag %}{{ current_tag | title }} · Stewart Park's Blog{% else %}Stewart Park's Blog{% endif %}{% endblock %}
+
 {% block content %}
+<h1 class="pagehead">{% if current_tag %}Tag · {{ current_tag }}{% else %}Notebooks · {{ notebooks | length }}{% endif %}</h1>
 {% for notebook in notebooks %}
-<a href="{{ notebook.path }}" class="header">
-  <img src="{{ notebook.cover }}" alt="{{ notebook.title }}" />
-  <div class="title">
-      <div class="container">
-          {{ notebook.title }} ({{ notebook.date.strftime('%Y-%m-%d') }})
-      </div>
+<a href="{{ notebook.path }}" class="post">
+  <img class="cover" src="{{ notebook.cover }}" alt="{{ notebook.title }}" />
+  <div class="overlay">
+    <h2>{{ notebook.title }}</h2>
+    <div class="pmeta">{{ notebook.date.strftime('%Y-%m-%d') }}{% if notebook.tags %} · {{ notebook.tags | join(' · ') }}{% endif %}</div>
   </div>
 </a>
 {% endfor %}

@@ -2,117 +2,93 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="author" content="Stewart Park" />
-    <meta name="keywords" content="algorithms,announcement,c-hjkl,convex hull trick,key remapping,matrix exponentiation,static website generator" />
-    <title>Stewart Park's Blog</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
-    <style type="text/css">
-     html, body, .screen { height: 100%; }
-     .screen { margin-left: 280px; }
-     .nav {
-       position: fixed;
-       left: 0;
-       height: 100%;
-       width: 280px;
-       padding: 30px;
-       background-color: white;
-       box-shadow: inset -5px 0 10px -5px rgba(0,0,0,0.6);
-     }
-     .nav .info { text-align: center; width: 100%;  height: auto; }
-     .nav .info .me {
-       margin: 30px 0 15px 0;
-       width: 150px;
-       height: 150px;
-       border-radius: 150px;
-     }
-     .nav .info .name {
-       font-size: 1.5rem;
-       font-weight: bold;
-       color: black;
-       text-decoration: none;
-     }
-     .nav .info .bio {
-       font-size: 0.875rem;
-     }
-
-     @media (max-width: 992px) {
-       .screen { margin-left: 0; }
-       .nav { width: 100%; height: auto; position: unset; }
-     }
-
-     .header {
-       width: 100%;
-       display: block;
-       margin: 0;
-       height: 200px;
-     }
-     .header img {
-       width: 100%;
-       height: 200px;
-       object-fit: cover;
-     }
-     .header .title {
-       position: relative;
-       top: calc(-100px - 1rem);
-       color: white;
-       text-shadow: 2px 2px #000;
-       font-size: 2rem;
-       padding-left: 20px;
-     }
+    <meta name="keywords" content="algorithms, announcement, c-hjkl, convex hull trick, key remapping, matrix exponentiation, static website generator" />
+    <title>Key Remapping · Stewart Park's Blog</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #FCFBF8; --side: #FFFFFF; --ink: #201E1B; --muted: #6F6A61;
+        --border: #ECE8DF; --accent: #3A55D9; --code-bg: #F4F3EE;
+        --card-shadow: 0 1px 2px rgba(32,30,27,.06), 0 10px 26px rgba(32,30,27,.08);
+        --card-shadow-hover: 0 4px 10px rgba(32,30,27,.08), 0 18px 44px rgba(32,30,27,.14);
+        --scrim: linear-gradient(180deg, rgba(10,10,14,0) 38%, rgba(10,10,14,.68));
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+      a { color: var(--accent); }
+      .screen { margin-left: 272px; min-height: 100vh; }
+      .side { position: fixed; top: 0; bottom: 0; left: 0; width: 272px; background: var(--side); border-right: 1px solid var(--border); padding: 34px 26px; overflow-y: auto; display: flex; flex-direction: column; }
+      .side .identity { text-decoration: none; color: inherit; display: block; }
+      .avatar { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); display: block; }
+      .sitename { font-weight: 700; font-size: 17px; margin-top: 14px; letter-spacing: -.01em; color: var(--ink); }
+      .bio { font-size: 13.5px; line-height: 1.65; color: var(--muted); margin: 8px 0 0; }
+      .sidnav { margin-top: 16px; font-size: 13.5px; display: flex; gap: 14px; flex-wrap: wrap; }
+      .sidnav a { font-weight: 500; text-decoration: none; }
+      .sidnav a:hover { text-decoration: underline; }
+      .taglabel { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 28px 0 10px; }
+      .taglist { display: flex; flex-wrap: wrap; gap: 8px; }
+      .taglist a { font-size: 12.5px; color: var(--muted); text-decoration: none; border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; background: var(--bg); }
+      .taglist a:hover { color: var(--accent); border-color: var(--accent); }
+      .main { max-width: 880px; margin: 0 auto; padding: 44px 32px 30px; }
+      .pagehead { font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 0 0 22px; }
+      .post { display: block; margin-bottom: 30px; border-radius: 14px; overflow: hidden; position: relative; text-decoration: none; color: #fff; box-shadow: var(--card-shadow); transition: transform .2s ease, box-shadow .2s ease; }
+      .post:hover { transform: translateY(-2px); box-shadow: var(--card-shadow-hover); }
+      .post .cover { width: 100%; height: 230px; object-fit: cover; display: block; }
+      .post .overlay { position: absolute; inset: 0; background: var(--scrim); display: flex; flex-direction: column; justify-content: flex-end; padding: 20px 24px; }
+      .post h2 { font-family: Newsreader, Georgia, serif; font-size: 25px; font-weight: 600; line-height: 1.2; margin: 0; text-shadow: 0 1px 10px rgba(0,0,0,.4); }
+      .post .pmeta { font-size: 12px; opacity: .85; margin-top: 7px; }
+      @media (max-width: 900px) {
+        .side { position: static; width: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+        .screen { margin-left: 0; }
+        .main { padding: 30px 20px; }
+        .post .cover { height: 190px; }
+      }
     </style>
-    <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js" integrity="sha384-5AkRS45j4ukf+JbWAfHL8P4onPA9p0KwwP7pUdjSQA3ss9edbJUJc/XcYAiheSSz" crossorigin="anonymous"></script>
+    
   </head>
   <body>
-    <div class="screen">
-      <div class="nav">
-        <div class="info">
-          <a href="/">
-            <div class="name">Stewart's Blog</div>
-            <img src="https://avatars.githubusercontent.com/u/388348" class="me" alt="" />
-          </a>
-          <div class="bio">
-            <p>I'm Stewart Park, a self-taught software engineer, and this is where I write about random stuff.</p>
-            <a href="/">Notebooks</a>
-            |
-            <a href="https://github.com/stewartpark" target="_blank">Github</a>
-            |
-            <a href="https://www.linkedin.com/in/hellojyp/" target="_blank">LinkedIn</a>
-          </div>
-        </div>
-        <div class="tags">
-          <div class="title">Tags</div>
-          
-          <a href="/tags/algorithms.html">algorithms</a>
-          
-          <a href="/tags/announcement.html">announcement</a>
-          
-          <a href="/tags/c-hjkl.html">c-hjkl</a>
-          
-          <a href="/tags/convex hull trick.html">convex hull trick</a>
-          
-          <a href="/tags/key remapping.html">key remapping</a>
-          
-          <a href="/tags/matrix exponentiation.html">matrix exponentiation</a>
-          
-          <a href="/tags/static website generator.html">static website generator</a>
-          
-        </div>
+    <aside class="side">
+      <a class="identity" href="/">
+        <img class="avatar" src="https://avatars.githubusercontent.com/u/388348" alt="" />
+        <div class="sitename">Stewart's Blog</div>
+      </a>
+      <p class="bio">I'm Stewart Park, a self-taught software engineer, and this is where I write about random stuff.</p>
+      <div class="sidnav">
+        <a href="/">Notebooks</a>
+        <a href="https://github.com/stewartpark" target="_blank">Github</a>
+        <a href="https://www.linkedin.com/in/hellojyp/" target="_blank">LinkedIn</a>
       </div>
-      <div class="content">
+      <div class="taglabel">Tags</div>
+      <div class="taglist">
+        <a href="/tags/algorithms.html">algorithms</a>
+        <a href="/tags/announcement.html">announcement</a>
+        <a href="/tags/c-hjkl.html">c-hjkl</a>
+        <a href="/tags/convex hull trick.html">convex hull trick</a>
+        <a href="/tags/key remapping.html">key remapping</a>
+        <a href="/tags/matrix exponentiation.html">matrix exponentiation</a>
+        <a href="/tags/static website generator.html">static website generator</a>
         
-
-<a href="/notebooks/key-remapping-on-wayland.html" class="header">
-  <img src="https://i.imgur.com/9IIsZ10.png" alt="Key Remapping on Wayland" />
-  <div class="title">
-      <div class="container">
-          Key Remapping on Wayland (2020-07-01)
       </div>
+    </aside>
+    <div class="screen">
+      <main class="main">
+        
+<h1 class="pagehead">Tag · key remapping</h1>
+
+<a href="/notebooks/key-remapping-on-wayland.html" class="post">
+  <img class="cover" src="https://i.imgur.com/9IIsZ10.png" alt="Key Remapping on Wayland" />
+  <div class="overlay">
+    <h2>Key Remapping on Wayland</h2>
+    <div class="pmeta">2020-07-01 · key remapping · c-hjkl</div>
   </div>
 </a>
 
 
-      </div>
+      </main>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous"></script>
   </body>
 </html>
