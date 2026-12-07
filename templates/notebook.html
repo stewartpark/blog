@@ -1,13 +1,16 @@
 {% extends "layout.html" %}
 {% block title %}{{ notebook.title }} | {{ super() }}{% endblock %}
 {% block content %}
-<script type="text/x-mathjax-config">
- MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$']]}});
+<script>
+ window.MathJax = {
+   tex: { inlineMath: [['$', '$']] },
+ };
 </script>
-<link rel="stylesheet" type="text/css" href="https://rawgit.com/richleland/pygments-css/master/friendly.css" />
-<script type="text/javascript" async
-        src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
-</script>
+<link rel="stylesheet" type="text/css" href="/assets/pygments.css" />
+<script id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"
+        integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei"
+        crossorigin="anonymous"></script>
 <style type="text/css">
  .cell .input, .cell .output_area { display: flex; flex-wrap: nowrap; }
  .cell .prompt { flex-basis: 70px; min-width: 70px; text-align: right; padding-right: 10px; font-family: monospace; }

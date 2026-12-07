@@ -1,8 +1,0 @@
-jinja2
-
-jupyter
-pandas
-numpy
-scipy
-matplotlib
-scikit-learn

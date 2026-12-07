@@ -2,3 +2,5 @@ docs/
 .ipynb_checkpoints/
 __pycache__/
 *.pyc
+.venv/
+.playwright-mcp/

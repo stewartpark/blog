@@ -1,0 +1,19 @@
+[project]
+name = "blog"
+version = "0.1.0"
+description = "Static blog generator: renders the Jupyter notebooks in notebooks/ into docs/"
+requires-python = ">=3.12"
+dependencies = [
+    # Generator
+    "jinja2",
+    "nbconvert",
+    "nbformat",
+    # Notebook authoring (make dev)
+    "jupyter",
+    "pandas",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "scikit-learn",
+    "graphviz",
+]
