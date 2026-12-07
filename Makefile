@@ -16,5 +16,5 @@ deploy:
 	rm -rf docs/*.html docs/{assets,notebooks,tags}
 	uv run python -m generator
 	git add -f docs/
-	git commit -a -m "deploy"
+	git commit -a -m "deploy" || echo "nothing new to commit"
 	git push
