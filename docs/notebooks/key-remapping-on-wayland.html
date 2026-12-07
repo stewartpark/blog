@@ -5,7 +5,7 @@
     <meta name="author" content="Stewart Park" />
     <meta name="keywords" content="algorithms,announcement,c-hjkl,convex hull trick,key remapping,matrix exponentiation,static website generator" />
     <title>Key Remapping on Wayland | Stewart Park's Blog</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
     <style type="text/css">
      html, body, .screen { height: 100%; }
      .screen { margin-left: 280px; }
@@ -60,7 +60,7 @@
        padding-left: 20px;
      }
     </style>
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js" integrity="sha384-5AkRS45j4ukf+JbWAfHL8P4onPA9p0KwwP7pUdjSQA3ss9edbJUJc/XcYAiheSSz" crossorigin="anonymous"></script>
   </head>
   <body>
     <div class="screen">
@@ -68,7 +68,7 @@
         <div class="info">
           <a href="/">
             <div class="name">Stewart's Blog</div>
-            <img src="https://avatars2.githubusercontent.com/u/388348" class="me" alt="" />
+            <img src="https://avatars.githubusercontent.com/u/388348" class="me" alt="" />
           </a>
           <div class="bio">
             <p>I'm Stewart Park, a self-taught software engineer, and this is where I write about random stuff.</p>
@@ -100,13 +100,16 @@
       </div>
       <div class="content">
         
-<script type="text/x-mathjax-config">
- MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$']]}});
+<script>
+ window.MathJax = {
+   tex: { inlineMath: [['$', '$']] },
+ };
 </script>
-<link rel="stylesheet" type="text/css" href="https://rawgit.com/richleland/pygments-css/master/friendly.css" />
-<script type="text/javascript" async
-        src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
-</script>
+<link rel="stylesheet" type="text/css" href="/assets/pygments.css" />
+<script id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"
+        integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei"
+        crossorigin="anonymous"></script>
 <style type="text/css">
  .cell .input, .cell .output_area { display: flex; flex-wrap: nowrap; }
  .cell .prompt { flex-basis: 70px; min-width: 70px; text-align: right; padding-right: 10px; font-family: monospace; }
@@ -135,20 +138,18 @@
   <div class="container">
     <div class="cell border-box-sizing code_cell rendered celltag_hidden">
 <div class="input">
-<div class="prompt input_prompt">In&nbsp;[1]:</div>
+<div class="prompt input_prompt">In [1]:</div>
 <div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="c1"># TITLE: Key Remapping on Wayland</span>
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TITLE: Key Remapping on Wayland</span>
 <span class="c1"># COVER: https://i.imgur.com/9IIsZ10.png</span>
 <span class="c1"># DATE: 2020-07-01</span>
 <span class="c1"># TAGS: key remapping,c-hjkl</span>
-<span class="kn">import</span> <span class="nn">graphviz</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">graphviz</span>
 </pre></div>
-
-    </div>
 </div>
 </div>
-
+</div>
 </div>
 <div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
 </div><div class="inner_cell">
@@ -159,226 +160,51 @@
 <p>However, this happy path didn't last forever. It stopped working right after I switched from Xorg to Wayland. AutoKey doesn't support Wayland as of today (2020/07/01), and it seemed like there aren't any alternatives that satisfy my needs. So really the options I had at that point were either to go back to Xorg, or to improvise. And of course, I chose to improvise! I wrote a simple Rust application that intercepts all keyboard events and replaces it with the combination I want, and replays it onto a virtual keyboard (uinput).</p>
 <p>Here's the link to the Github repository if you want to check it out: <a href="https://github.com/stewartpark/c-hjkl">https://github.com/stewartpark/c-hjkl</a></p>
 <p>The following diagram explains the gist of how this application works:</p>
-
 </div>
 </div>
 </div>
 <div class="cell border-box-sizing code_cell rendered celltag_input_hidden">
 <div class="input">
-<div class="prompt input_prompt">In&nbsp;[2]:</div>
+<div class="prompt input_prompt">In [2]:</div>
 <div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">graphviz</span><span class="o">.</span><span class="n">Source</span><span class="p">(</span><span class="s2">&quot;&quot;&quot;</span>
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">graphviz</span><span class="o">.</span><span class="n">Source</span><span class="p">(</span><span class="s2">"""</span>
 <span class="s2">digraph {</span>
 <span class="s2"> start -&gt; enumerate_keyboards -&gt; spin_up_threads -&gt; join_threads -&gt; end;</span>
 <span class="s2"> thread1 -&gt; create_uinput1 -&gt; grab_events1 -&gt; read_events1 -&gt; if1;</span>
 <span class="s2"> </span>
-<span class="s2"> if1 -&gt; replace_events1 [label=&quot;True&quot;];</span>
-<span class="s2"> if1 -&gt; replay_events1 [label=&quot;False&quot;];</span>
+<span class="s2"> if1 -&gt; replace_events1 [label="True"];</span>
+<span class="s2"> if1 -&gt; replay_events1 [label="False"];</span>
 <span class="s2"> replace_events1 -&gt; replay_events1;</span>
-<span class="s2"> replay_events1 -&gt; read_events1 [label=&quot;Repeat forever&quot;];</span>
+<span class="s2"> replay_events1 -&gt; read_events1 [label="Repeat forever"];</span>
 <span class="s2"> </span>
-<span class="s2"> start[label=&quot;Start&quot;]; end[label=&quot;End&quot;];</span>
-<span class="s2"> join_threads[shape=&quot;rectangle&quot;,label=&quot;Wait for all threads to finish</span><span class="se">\n</span><span class="s2">(Which won&#39;t happen)&quot;];</span>
-<span class="s2"> enumerate_keyboards[shape=&quot;rectangle&quot;,label=&quot;Parse /proc/bus/input/devices and </span><span class="se">\n</span><span class="s2">enumerate all keyboards&quot;];</span>
-<span class="s2"> spin_up_threads[shape=&quot;rectangle&quot;,label=&quot;Spawn a thread for each keyboard detected&quot;];</span>
-<span class="s2"> thread1[label=&quot;Thread: Start&quot;];</span>
-<span class="s2"> create_uinput1[shape=rectangle,label=&quot;Create a uinput device</span><span class="se">\n</span><span class="s2">(the virtual keyboard)&quot;];</span>
-<span class="s2"> grab_events1[shape=&quot;rectangle&quot;,label=&quot;Gain exclusive access to the physical</span><span class="se">\n</span><span class="s2">keyboard (/dev/input/...) by invoking ioctl(EVIOCGRAB)&quot;];</span>
-<span class="s2"> read_events1[shape=rectangle,label=&quot;Read a keyboard event from the physical keyboard&quot;];</span>
-<span class="s2"> if1[shape=diamond,label=&quot;If the event is Ctrl+h/j/k/l&quot;];</span>
-<span class="s2"> replace_events1[shape=rectangle,label=&quot;Replace the event with an arrow key event&quot;];</span>
-<span class="s2"> replay_events1[shape=rectangle,label=&quot;Replay the event on the virtual keyboard&quot;];</span>
+<span class="s2"> start[label="Start"]; end[label="End"];</span>
+<span class="s2"> join_threads[shape="rectangle",label="Wait for all threads to finish</span><span class="se">\n</span><span class="s2">(Which won't happen)"];</span>
+<span class="s2"> enumerate_keyboards[shape="rectangle",label="Parse /proc/bus/input/devices and </span><span class="se">\n</span><span class="s2">enumerate all keyboards"];</span>
+<span class="s2"> spin_up_threads[shape="rectangle",label="Spawn a thread for each keyboard detected"];</span>
+<span class="s2"> thread1[label="Thread: Start"];</span>
+<span class="s2"> create_uinput1[shape=rectangle,label="Create a uinput device</span><span class="se">\n</span><span class="s2">(the virtual keyboard)"];</span>
+<span class="s2"> grab_events1[shape="rectangle",label="Gain exclusive access to the physical</span><span class="se">\n</span><span class="s2">keyboard (/dev/input/...) by invoking ioctl(EVIOCGRAB)"];</span>
+<span class="s2"> read_events1[shape=rectangle,label="Read a keyboard event from the physical keyboard"];</span>
+<span class="s2"> if1[shape=diamond,label="If the event is Ctrl+h/j/k/l"];</span>
+<span class="s2"> replace_events1[shape=rectangle,label="Replace the event with an arrow key event"];</span>
+<span class="s2"> replay_events1[shape=rectangle,label="Replay the event on the virtual keyboard"];</span>
 <span class="s2">}</span>
-<span class="s2">&quot;&quot;&quot;</span><span class="p">)</span>
+<span class="s2">"""</span><span class="p">)</span>
 </pre></div>
-
-    </div>
 </div>
 </div>
-
+</div>
 <div class="output_wrapper">
 <div class="output">
-
-
 <div class="output_area">
-
-    <div class="prompt output_prompt">Out[2]:</div>
-
-
-
+<div class="prompt output_prompt">Out[2]:</div>
 <div class="output_svg output_subarea output_execute_result">
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
- "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<!-- Generated by graphviz version 2.42.4 (0)
- -->
-<!-- Pages: 1 -->
-<svg width="641pt" height="502pt"
- viewBox="0.00 0.00 640.50 502.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 498)">
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-498 636.5,-498 636.5,4 -4,4"/>
-<!-- start -->
-<g id="node1" class="node">
-<title>start</title>
-<ellipse fill="none" stroke="black" cx="125.5" cy="-476" rx="27.1" ry="18"/>
-<text text-anchor="middle" x="125.5" y="-472.3" font-family="Times,serif" font-size="14.00">Start</text>
-</g>
-<!-- enumerate_keyboards -->
-<g id="node2" class="node">
-<title>enumerate_keyboards</title>
-<polygon fill="none" stroke="black" points="227,-421 24,-421 24,-383 227,-383 227,-421"/>
-<text text-anchor="middle" x="125.5" y="-405.8" font-family="Times,serif" font-size="14.00">Parse /proc/bus/input/devices and </text>
-<text text-anchor="middle" x="125.5" y="-390.8" font-family="Times,serif" font-size="14.00">enumerate all keyboards</text>
-</g>
-<!-- start&#45;&gt;enumerate_keyboards -->
-<g id="edge1" class="edge">
-<title>start&#45;&gt;enumerate_keyboards</title>
-<path fill="none" stroke="black" d="M125.5,-457.94C125.5,-449.99 125.5,-440.31 125.5,-431.31"/>
-<polygon fill="black" stroke="black" points="129,-431.2 125.5,-421.2 122,-431.2 129,-431.2"/>
-</g>
-<!-- spin_up_threads -->
-<g id="node3" class="node">
-<title>spin_up_threads</title>
-<polygon fill="none" stroke="black" points="251,-345 0,-345 0,-309 251,-309 251,-345"/>
-<text text-anchor="middle" x="125.5" y="-323.3" font-family="Times,serif" font-size="14.00">Spawn a thread for each keyboard detected</text>
-</g>
-<!-- enumerate_keyboards&#45;&gt;spin_up_threads -->
-<g id="edge2" class="edge">
-<title>enumerate_keyboards&#45;&gt;spin_up_threads</title>
-<path fill="none" stroke="black" d="M125.5,-382.96C125.5,-374.7 125.5,-364.74 125.5,-355.57"/>
-<polygon fill="black" stroke="black" points="129,-355.33 125.5,-345.33 122,-355.33 129,-355.33"/>
-</g>
-<!-- join_threads -->
-<g id="node4" class="node">
-<title>join_threads</title>
-<polygon fill="none" stroke="black" points="211,-271 40,-271 40,-233 211,-233 211,-271"/>
-<text text-anchor="middle" x="125.5" y="-255.8" font-family="Times,serif" font-size="14.00">Wait for all threads to finish</text>
-<text text-anchor="middle" x="125.5" y="-240.8" font-family="Times,serif" font-size="14.00">(Which won&#39;t happen)</text>
-</g>
-<!-- spin_up_threads&#45;&gt;join_threads -->
-<g id="edge3" class="edge">
-<title>spin_up_threads&#45;&gt;join_threads</title>
-<path fill="none" stroke="black" d="M125.5,-308.7C125.5,-300.49 125.5,-290.47 125.5,-281.2"/>
-<polygon fill="black" stroke="black" points="129,-281.19 125.5,-271.19 122,-281.19 129,-281.19"/>
-</g>
-<!-- end -->
-<g id="node5" class="node">
-<title>end</title>
-<ellipse fill="none" stroke="black" cx="125.5" cy="-178" rx="27" ry="18"/>
-<text text-anchor="middle" x="125.5" y="-174.3" font-family="Times,serif" font-size="14.00">End</text>
-</g>
-<!-- join_threads&#45;&gt;end -->
-<g id="edge4" class="edge">
-<title>join_threads&#45;&gt;end</title>
-<path fill="none" stroke="black" d="M125.5,-232.83C125.5,-224.89 125.5,-215.41 125.5,-206.63"/>
-<polygon fill="black" stroke="black" points="129,-206.42 125.5,-196.42 122,-206.42 129,-206.42"/>
-</g>
-<!-- thread1 -->
-<g id="node6" class="node">
-<title>thread1</title>
-<ellipse fill="none" stroke="black" cx="461.5" cy="-476" rx="57.39" ry="18"/>
-<text text-anchor="middle" x="461.5" y="-472.3" font-family="Times,serif" font-size="14.00">Thread: Start</text>
-</g>
-<!-- create_uinput1 -->
-<g id="node7" class="node">
-<title>create_uinput1</title>
-<polygon fill="none" stroke="black" points="531,-421 392,-421 392,-383 531,-383 531,-421"/>
-<text text-anchor="middle" x="461.5" y="-405.8" font-family="Times,serif" font-size="14.00">Create a uinput device</text>
-<text text-anchor="middle" x="461.5" y="-390.8" font-family="Times,serif" font-size="14.00">(the virtual keyboard)</text>
-</g>
-<!-- thread1&#45;&gt;create_uinput1 -->
-<g id="edge5" class="edge">
-<title>thread1&#45;&gt;create_uinput1</title>
-<path fill="none" stroke="black" d="M461.5,-457.94C461.5,-449.99 461.5,-440.31 461.5,-431.31"/>
-<polygon fill="black" stroke="black" points="465,-431.2 461.5,-421.2 458,-431.2 465,-431.2"/>
-</g>
-<!-- grab_events1 -->
-<g id="node8" class="node">
-<title>grab_events1</title>
-<polygon fill="none" stroke="black" points="628.5,-346 294.5,-346 294.5,-308 628.5,-308 628.5,-346"/>
-<text text-anchor="middle" x="461.5" y="-330.8" font-family="Times,serif" font-size="14.00">Gain exclusive access to the physical</text>
-<text text-anchor="middle" x="461.5" y="-315.8" font-family="Times,serif" font-size="14.00">keyboard (/dev/input/...) by invoking ioctl(EVIOCGRAB)</text>
-</g>
-<!-- create_uinput1&#45;&gt;grab_events1 -->
-<g id="edge6" class="edge">
-<title>create_uinput1&#45;&gt;grab_events1</title>
-<path fill="none" stroke="black" d="M461.5,-382.96C461.5,-374.88 461.5,-365.18 461.5,-356.18"/>
-<polygon fill="black" stroke="black" points="465,-356.09 461.5,-346.09 458,-356.09 465,-356.09"/>
-</g>
-<!-- read_events1 -->
-<g id="node9" class="node">
-<title>read_events1</title>
-<polygon fill="none" stroke="black" points="609,-270 314,-270 314,-234 609,-234 609,-270"/>
-<text text-anchor="middle" x="461.5" y="-248.3" font-family="Times,serif" font-size="14.00">Read a keyboard event from the physical keyboard</text>
-</g>
-<!-- grab_events1&#45;&gt;read_events1 -->
-<g id="edge7" class="edge">
-<title>grab_events1&#45;&gt;read_events1</title>
-<path fill="none" stroke="black" d="M461.5,-307.96C461.5,-299.7 461.5,-289.74 461.5,-280.57"/>
-<polygon fill="black" stroke="black" points="465,-280.33 461.5,-270.33 458,-280.33 465,-280.33"/>
-</g>
-<!-- if1 -->
-<g id="node10" class="node">
-<title>if1</title>
-<polygon fill="none" stroke="black" points="387.5,-196 243.38,-178 387.5,-160 531.62,-178 387.5,-196"/>
-<text text-anchor="middle" x="387.5" y="-174.3" font-family="Times,serif" font-size="14.00">If the event is Ctrl+h/j/k/l</text>
-</g>
-<!-- read_events1&#45;&gt;if1 -->
-<g id="edge8" class="edge">
-<title>read_events1&#45;&gt;if1</title>
-<path fill="none" stroke="black" d="M443.96,-233.94C434.06,-224.3 421.55,-212.13 410.83,-201.7"/>
-<polygon fill="black" stroke="black" points="413.01,-198.93 403.4,-194.47 408.12,-203.95 413.01,-198.93"/>
-</g>
-<!-- replace_events1 -->
-<g id="node11" class="node">
-<title>replace_events1</title>
-<polygon fill="none" stroke="black" points="466,-109 217,-109 217,-73 466,-73 466,-109"/>
-<text text-anchor="middle" x="341.5" y="-87.3" font-family="Times,serif" font-size="14.00">Replace the event with an arrow key event</text>
-</g>
-<!-- if1&#45;&gt;replace_events1 -->
-<g id="edge9" class="edge">
-<title>if1&#45;&gt;replace_events1</title>
-<path fill="none" stroke="black" d="M378.85,-161.01C372.33,-148.98 363.27,-132.22 355.7,-118.23"/>
-<polygon fill="black" stroke="black" points="358.58,-116.21 350.74,-109.08 352.43,-119.54 358.58,-116.21"/>
-<text text-anchor="middle" x="380.5" y="-130.8" font-family="Times,serif" font-size="14.00">True</text>
-</g>
-<!-- replay_events1 -->
-<g id="node12" class="node">
-<title>replay_events1</title>
-<polygon fill="none" stroke="black" points="622,-36 383,-36 383,0 622,0 622,-36"/>
-<text text-anchor="middle" x="502.5" y="-14.3" font-family="Times,serif" font-size="14.00">Replay the event on the virtual keyboard</text>
-</g>
-<!-- if1&#45;&gt;replay_events1 -->
-<g id="edge10" class="edge">
-<title>if1&#45;&gt;replay_events1</title>
-<path fill="none" stroke="black" d="M412.67,-163.13C432.17,-151.17 458.48,-132.19 474.5,-109 487.47,-90.23 494.61,-65.21 498.44,-46.32"/>
-<polygon fill="black" stroke="black" points="501.92,-46.73 500.28,-36.26 495.03,-45.47 501.92,-46.73"/>
-<text text-anchor="middle" x="506" y="-87.3" font-family="Times,serif" font-size="14.00">False</text>
-</g>
-<!-- replace_events1&#45;&gt;replay_events1 -->
-<g id="edge11" class="edge">
-<title>replace_events1&#45;&gt;replay_events1</title>
-<path fill="none" stroke="black" d="M380.06,-72.99C402.4,-63.14 430.72,-50.66 454.49,-40.17"/>
-<polygon fill="black" stroke="black" points="455.96,-43.35 463.69,-36.11 453.13,-36.95 455.96,-43.35"/>
-</g>
-<!-- replay_events1&#45;&gt;read_events1 -->
-<g id="edge12" class="edge">
-<title>replay_events1&#45;&gt;read_events1</title>
-<path fill="none" stroke="black" d="M513.37,-36.11C532.72,-68.93 568.58,-142.23 540.5,-196 533.52,-209.36 521.66,-220.13 509.21,-228.48"/>
-<polygon fill="black" stroke="black" points="507.19,-225.62 500.56,-233.88 510.9,-231.56 507.19,-225.62"/>
-<text text-anchor="middle" x="592" y="-130.8" font-family="Times,serif" font-size="14.00">Repeat forever</text>
-</g>
-</g>
-</svg>
-
-</div>
-
-</div>
-
+<img alt="No description has been provided for this image" src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPgo8IS0tIEdlbmVyYXRlZCBieSBncmFwaHZpeiB2ZXJzaW9uIDIuNDIuNCAoMCkKIC0tPgo8IS0tIFBhZ2VzOiAxIC0tPgo8c3ZnIHdpZHRoPSI2NDFwdCIgaGVpZ2h0PSI1MDJwdCIKIHZpZXdCb3g9IjAuMDAgMC4wMCA2NDAuNTAgNTAyLjAwIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIj4KPGcgaWQ9ImdyYXBoMCIgY2xhc3M9ImdyYXBoIiB0cmFuc2Zvcm09InNjYWxlKDEgMSkgcm90YXRlKDApIHRyYW5zbGF0ZSg0IDQ5OCkiPgo8cG9seWdvbiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSJ0cmFuc3BhcmVudCIgcG9pbnRzPSItNCw0IC00LC00OTggNjM2LjUsLTQ5OCA2MzYuNSw0IC00LDQiLz4KPCEtLSBzdGFydCAtLT4KPGcgaWQ9Im5vZGUxIiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT5zdGFydDwvdGl0bGU+CjxlbGxpcHNlIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIGN4PSIxMjUuNSIgY3k9Ii00NzYiIHJ4PSIyNy4xIiByeT0iMTgiLz4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMTI1LjUiIHk9Ii00NzIuMyIgZm9udC1mYW1pbHk9IlRpbWVzLHNlcmlmIiBmb250LXNpemU9IjE0LjAwIj5TdGFydDwvdGV4dD4KPC9nPgo8IS0tIGVudW1lcmF0ZV9rZXlib2FyZHMgLS0+CjxnIGlkPSJub2RlMiIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+ZW51bWVyYXRlX2tleWJvYXJkczwvdGl0bGU+Cjxwb2x5Z29uIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHBvaW50cz0iMjI3LC00MjEgMjQsLTQyMSAyNCwtMzgzIDIyNywtMzgzIDIyNywtNDIxIi8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjEyNS41IiB5PSItNDA1LjgiIGZvbnQtZmFtaWx5PSJUaW1lcyxzZXJpZiIgZm9udC1zaXplPSIxNC4wMCI+UGFyc2UgL3Byb2MvYnVzL2lucHV0L2RldmljZXMgYW5kIDwvdGV4dD4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMTI1LjUiIHk9Ii0zOTAuOCIgZm9udC1mYW1pbHk9IlRpbWVzLHNlcmlmIiBmb250LXNpemU9IjE0LjAwIj5lbnVtZXJhdGUgYWxsIGtleWJvYXJkczwvdGV4dD4KPC9nPgo8IS0tIHN0YXJ0JiM0NTsmZ3Q7ZW51bWVyYXRlX2tleWJvYXJkcyAtLT4KPGcgaWQ9ImVkZ2UxIiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5zdGFydCYjNDU7Jmd0O2VudW1lcmF0ZV9rZXlib2FyZHM8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBkPSJNMTI1LjUsLTQ1Ny45NEMxMjUuNSwtNDQ5Ljk5IDEyNS41LC00NDAuMzEgMTI1LjUsLTQzMS4zMSIvPgo8cG9seWdvbiBmaWxsPSJibGFjayIgc3Ryb2tlPSJibGFjayIgcG9pbnRzPSIxMjksLTQzMS4yIDEyNS41LC00MjEuMiAxMjIsLTQzMS4yIDEyOSwtNDMxLjIiLz4KPC9nPgo8IS0tIHNwaW5fdXBfdGhyZWFkcyAtLT4KPGcgaWQ9Im5vZGUzIiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT5zcGluX3VwX3RocmVhZHM8L3RpdGxlPgo8cG9seWdvbiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBwb2ludHM9IjI1MSwtMzQ1IDAsLTM0NSAwLC0zMDkgMjUxLC0zMDkgMjUxLC0zNDUiLz4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMTI1LjUiIHk9Ii0zMjMuMyIgZm9udC1mYW1pbHk9IlRpbWVzLHNlcmlmIiBmb250LXNpemU9IjE0LjAwIj5TcGF3biBhIHRocmVhZCBmb3IgZWFjaCBrZXlib2FyZCBkZXRlY3RlZDwvdGV4dD4KPC9nPgo8IS0tIGVudW1lcmF0ZV9rZXlib2FyZHMmIzQ1OyZndDtzcGluX3VwX3RocmVhZHMgLS0+CjxnIGlkPSJlZGdlMiIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+ZW51bWVyYXRlX2tleWJvYXJkcyYjNDU7Jmd0O3NwaW5fdXBfdGhyZWFkczwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIGQ9Ik0xMjUuNSwtMzgyLjk2QzEyNS41LC0zNzQuNyAxMjUuNSwtMzY0Ljc0IDEyNS41LC0zNTUuNTciLz4KPHBvbHlnb24gZmlsbD0iYmxhY2siIHN0cm9rZT0iYmxhY2siIHBvaW50cz0iMTI5LC0zNTUuMzMgMTI1LjUsLTM0NS4zMyAxMjIsLTM1NS4zMyAxMjksLTM1NS4zMyIvPgo8L2c+CjwhLS0gam9pbl90aHJlYWRzIC0tPgo8ZyBpZD0ibm9kZTQiIGNsYXNzPSJub2RlIj4KPHRpdGxlPmpvaW5fdGhyZWFkczwvdGl0bGU+Cjxwb2x5Z29uIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHBvaW50cz0iMjExLC0yNzEgNDAsLTI3MSA0MCwtMjMzIDIxMSwtMjMzIDIxMSwtMjcxIi8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjEyNS41IiB5PSItMjU1LjgiIGZvbnQtZmFtaWx5PSJUaW1lcyxzZXJpZiIgZm9udC1zaXplPSIxNC4wMCI+V2FpdCBmb3IgYWxsIHRocmVhZHMgdG8gZmluaXNoPC90ZXh0Pgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIxMjUuNSIgeT0iLTI0MC44IiBmb250LWZhbWlseT0iVGltZXMsc2VyaWYiIGZvbnQtc2l6ZT0iMTQuMDAiPihXaGljaCB3b24mIzM5O3QgaGFwcGVuKTwvdGV4dD4KPC9nPgo8IS0tIHNwaW5fdXBfdGhyZWFkcyYjNDU7Jmd0O2pvaW5fdGhyZWFkcyAtLT4KPGcgaWQ9ImVkZ2UzIiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5zcGluX3VwX3RocmVhZHMmIzQ1OyZndDtqb2luX3RocmVhZHM8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBkPSJNMTI1LjUsLTMwOC43QzEyNS41LC0zMDAuNDkgMTI1LjUsLTI5MC40NyAxMjUuNSwtMjgxLjIiLz4KPHBvbHlnb24gZmlsbD0iYmxhY2siIHN0cm9rZT0iYmxhY2siIHBvaW50cz0iMTI5LC0yODEuMTkgMTI1LjUsLTI3MS4xOSAxMjIsLTI4MS4xOSAxMjksLTI4MS4xOSIvPgo8L2c+CjwhLS0gZW5kIC0tPgo8ZyBpZD0ibm9kZTUiIGNsYXNzPSJub2RlIj4KPHRpdGxlPmVuZDwvdGl0bGU+CjxlbGxpcHNlIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIGN4PSIxMjUuNSIgY3k9Ii0xNzgiIHJ4PSIyNyIgcnk9IjE4Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjEyNS41IiB5PSItMTc0LjMiIGZvbnQtZmFtaWx5PSJUaW1lcyxzZXJpZiIgZm9udC1zaXplPSIxNC4wMCI+RW5kPC90ZXh0Pgo8L2c+CjwhLS0gam9pbl90aHJlYWRzJiM0NTsmZ3Q7ZW5kIC0tPgo8ZyBpZD0iZWRnZTQiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPmpvaW5fdGhyZWFkcyYjNDU7Jmd0O2VuZDwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIGQ9Ik0xMjUuNSwtMjMyLjgzQzEyNS41LC0yMjQuODkgMTI1LjUsLTIxNS40MSAxMjUuNSwtMjA2LjYzIi8+Cjxwb2x5Z29uIGZpbGw9ImJsYWNrIiBzdHJva2U9ImJsYWNrIiBwb2ludHM9IjEyOSwtMjA2LjQyIDEyNS41LC0xOTYuNDIgMTIyLC0yMDYuNDIgMTI5LC0yMDYuNDIiLz4KPC9nPgo8IS0tIHRocmVhZDEgLS0+CjxnIGlkPSJub2RlNiIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+dGhyZWFkMTwvdGl0bGU+CjxlbGxpcHNlIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIGN4PSI0NjEuNSIgY3k9Ii00NzYiIHJ4PSI1Ny4zOSIgcnk9IjE4Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjQ2MS41IiB5PSItNDcyLjMiIGZvbnQtZmFtaWx5PSJUaW1lcyxzZXJpZiIgZm9udC1zaXplPSIxNC4wMCI+VGhyZWFkOiBTdGFydDwvdGV4dD4KPC9nPgo8IS0tIGNyZWF0ZV91aW5wdXQxIC0tPgo8ZyBpZD0ibm9kZTciIGNsYXNzPSJub2RlIj4KPHRpdGxlPmNyZWF0ZV91aW5wdXQxPC90aXRsZT4KPHBvbHlnb24gZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgcG9pbnRzPSI1MzEsLTQyMSAzOTIsLTQyMSAzOTIsLTM4MyA1MzEsLTM4MyA1MzEsLTQyMSIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSI0NjEuNSIgeT0iLTQwNS44IiBmb250LWZhbWlseT0iVGltZXMsc2VyaWYiIGZvbnQtc2l6ZT0iMTQuMDAiPkNyZWF0ZSBhIHVpbnB1dCBkZXZpY2U8L3RleHQ+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjQ2MS41IiB5PSItMzkwLjgiIGZvbnQtZmFtaWx5PSJUaW1lcyxzZXJpZiIgZm9udC1zaXplPSIxNC4wMCI+KHRoZSB2aXJ0dWFsIGtleWJvYXJkKTwvdGV4dD4KPC9nPgo8IS0tIHRocmVhZDEmIzQ1OyZndDtjcmVhdGVfdWlucHV0MSAtLT4KPGcgaWQ9ImVkZ2U1IiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT50aHJlYWQxJiM0NTsmZ3Q7Y3JlYXRlX3VpbnB1dDE8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBkPSJNNDYxLjUsLTQ1Ny45NEM0NjEuNSwtNDQ5Ljk5IDQ2MS41LC00NDAuMzEgNDYxLjUsLTQzMS4zMSIvPgo8cG9seWdvbiBmaWxsPSJibGFjayIgc3Ryb2tlPSJibGFjayIgcG9pbnRzPSI0NjUsLTQzMS4yIDQ2MS41LC00MjEuMiA0NTgsLTQzMS4yIDQ2NSwtNDMxLjIiLz4KPC9nPgo8IS0tIGdyYWJfZXZlbnRzMSAtLT4KPGcgaWQ9Im5vZGU4IiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT5ncmFiX2V2ZW50czE8L3RpdGxlPgo8cG9seWdvbiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBwb2ludHM9IjYyOC41LC0zNDYgMjk0LjUsLTM0NiAyOTQuNSwtMzA4IDYyOC41LC0zMDggNjI4LjUsLTM0NiIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSI0NjEuNSIgeT0iLTMzMC44IiBmb250LWZhbWlseT0iVGltZXMsc2VyaWYiIGZvbnQtc2l6ZT0iMTQuMDAiPkdhaW4gZXhjbHVzaXZlIGFjY2VzcyB0byB0aGUgcGh5c2ljYWw8L3RleHQ+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjQ2MS41IiB5PSItMzE1LjgiIGZvbnQtZmFtaWx5PSJUaW1lcyxzZXJpZiIgZm9udC1zaXplPSIxNC4wMCI+a2V5Ym9hcmQgKC9kZXYvaW5wdXQvLi4uKSBieSBpbnZva2luZyBpb2N0bChFVklPQ0dSQUIpPC90ZXh0Pgo8L2c+CjwhLS0gY3JlYXRlX3VpbnB1dDEmIzQ1OyZndDtncmFiX2V2ZW50czEgLS0+CjxnIGlkPSJlZGdlNiIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+Y3JlYXRlX3VpbnB1dDEmIzQ1OyZndDtncmFiX2V2ZW50czE8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBkPSJNNDYxLjUsLTM4Mi45NkM0NjEuNSwtMzc0Ljg4IDQ2MS41LC0zNjUuMTggNDYxLjUsLTM1Ni4xOCIvPgo8cG9seWdvbiBmaWxsPSJibGFjayIgc3Ryb2tlPSJibGFjayIgcG9pbnRzPSI0NjUsLTM1Ni4wOSA0NjEuNSwtMzQ2LjA5IDQ1OCwtMzU2LjA5IDQ2NSwtMzU2LjA5Ii8+CjwvZz4KPCEtLSByZWFkX2V2ZW50czEgLS0+CjxnIGlkPSJub2RlOSIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+cmVhZF9ldmVudHMxPC90aXRsZT4KPHBvbHlnb24gZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgcG9pbnRzPSI2MDksLTI3MCAzMTQsLTI3MCAzMTQsLTIzNCA2MDksLTIzNCA2MDksLTI3MCIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSI0NjEuNSIgeT0iLTI0OC4zIiBmb250LWZhbWlseT0iVGltZXMsc2VyaWYiIGZvbnQtc2l6ZT0iMTQuMDAiPlJlYWQgYSBrZXlib2FyZCBldmVudCBmcm9tIHRoZSBwaHlzaWNhbCBrZXlib2FyZDwvdGV4dD4KPC9nPgo8IS0tIGdyYWJfZXZlbnRzMSYjNDU7Jmd0O3JlYWRfZXZlbnRzMSAtLT4KPGcgaWQ9ImVkZ2U3IiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5ncmFiX2V2ZW50czEmIzQ1OyZndDtyZWFkX2V2ZW50czE8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBkPSJNNDYxLjUsLTMwNy45NkM0NjEuNSwtMjk5LjcgNDYxLjUsLTI4OS43NCA0NjEuNSwtMjgwLjU3Ii8+Cjxwb2x5Z29uIGZpbGw9ImJsYWNrIiBzdHJva2U9ImJsYWNrIiBwb2ludHM9IjQ2NSwtMjgwLjMzIDQ2MS41LC0yNzAuMzMgNDU4LC0yODAuMzMgNDY1LC0yODAuMzMiLz4KPC9nPgo8IS0tIGlmMSAtLT4KPGcgaWQ9Im5vZGUxMCIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+aWYxPC90aXRsZT4KPHBvbHlnb24gZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgcG9pbnRzPSIzODcuNSwtMTk2IDI0My4zOCwtMTc4IDM4Ny41LC0xNjAgNTMxLjYyLC0xNzggMzg3LjUsLTE5NiIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIzODcuNSIgeT0iLTE3NC4zIiBmb250LWZhbWlseT0iVGltZXMsc2VyaWYiIGZvbnQtc2l6ZT0iMTQuMDAiPklmIHRoZSBldmVudCBpcyBDdHJsK2gvai9rL2w8L3RleHQ+CjwvZz4KPCEtLSByZWFkX2V2ZW50czEmIzQ1OyZndDtpZjEgLS0+CjxnIGlkPSJlZGdlOCIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+cmVhZF9ldmVudHMxJiM0NTsmZ3Q7aWYxPC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgZD0iTTQ0My45NiwtMjMzLjk0QzQzNC4wNiwtMjI0LjMgNDIxLjU1LC0yMTIuMTMgNDEwLjgzLC0yMDEuNyIvPgo8cG9seWdvbiBmaWxsPSJibGFjayIgc3Ryb2tlPSJibGFjayIgcG9pbnRzPSI0MTMuMDEsLTE5OC45MyA0MDMuNCwtMTk0LjQ3IDQwOC4xMiwtMjAzLjk1IDQxMy4wMSwtMTk4LjkzIi8+CjwvZz4KPCEtLSByZXBsYWNlX2V2ZW50czEgLS0+CjxnIGlkPSJub2RlMTEiIGNsYXNzPSJub2RlIj4KPHRpdGxlPnJlcGxhY2VfZXZlbnRzMTwvdGl0bGU+Cjxwb2x5Z29uIGZpbGw9Im5vbmUiIHN0cm9rZT0iYmxhY2siIHBvaW50cz0iNDY2LC0xMDkgMjE3LC0xMDkgMjE3LC03MyA0NjYsLTczIDQ2NiwtMTA5Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjM0MS41IiB5PSItODcuMyIgZm9udC1mYW1pbHk9IlRpbWVzLHNlcmlmIiBmb250LXNpemU9IjE0LjAwIj5SZXBsYWNlIHRoZSBldmVudCB3aXRoIGFuIGFycm93IGtleSBldmVudDwvdGV4dD4KPC9nPgo8IS0tIGlmMSYjNDU7Jmd0O3JlcGxhY2VfZXZlbnRzMSAtLT4KPGcgaWQ9ImVkZ2U5IiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5pZjEmIzQ1OyZndDtyZXBsYWNlX2V2ZW50czE8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBkPSJNMzc4Ljg1LC0xNjEuMDFDMzcyLjMzLC0xNDguOTggMzYzLjI3LC0xMzIuMjIgMzU1LjcsLTExOC4yMyIvPgo8cG9seWdvbiBmaWxsPSJibGFjayIgc3Ryb2tlPSJibGFjayIgcG9pbnRzPSIzNTguNTgsLTExNi4yMSAzNTAuNzQsLTEwOS4wOCAzNTIuNDMsLTExOS41NCAzNTguNTgsLTExNi4yMSIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIzODAuNSIgeT0iLTEzMC44IiBmb250LWZhbWlseT0iVGltZXMsc2VyaWYiIGZvbnQtc2l6ZT0iMTQuMDAiPlRydWU8L3RleHQ+CjwvZz4KPCEtLSByZXBsYXlfZXZlbnRzMSAtLT4KPGcgaWQ9Im5vZGUxMiIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+cmVwbGF5X2V2ZW50czE8L3RpdGxlPgo8cG9seWdvbiBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBwb2ludHM9IjYyMiwtMzYgMzgzLC0zNiAzODMsMCA2MjIsMCA2MjIsLTM2Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjUwMi41IiB5PSItMTQuMyIgZm9udC1mYW1pbHk9IlRpbWVzLHNlcmlmIiBmb250LXNpemU9IjE0LjAwIj5SZXBsYXkgdGhlIGV2ZW50IG9uIHRoZSB2aXJ0dWFsIGtleWJvYXJkPC90ZXh0Pgo8L2c+CjwhLS0gaWYxJiM0NTsmZ3Q7cmVwbGF5X2V2ZW50czEgLS0+CjxnIGlkPSJlZGdlMTAiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPmlmMSYjNDU7Jmd0O3JlcGxheV9ldmVudHMxPC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgZD0iTTQxMi42NywtMTYzLjEzQzQzMi4xNywtMTUxLjE3IDQ1OC40OCwtMTMyLjE5IDQ3NC41LC0xMDkgNDg3LjQ3LC05MC4yMyA0OTQuNjEsLTY1LjIxIDQ5OC40NCwtNDYuMzIiLz4KPHBvbHlnb24gZmlsbD0iYmxhY2siIHN0cm9rZT0iYmxhY2siIHBvaW50cz0iNTAxLjkyLC00Ni43MyA1MDAuMjgsLTM2LjI2IDQ5NS4wMywtNDUuNDcgNTAxLjkyLC00Ni43MyIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSI1MDYiIHk9Ii04Ny4zIiBmb250LWZhbWlseT0iVGltZXMsc2VyaWYiIGZvbnQtc2l6ZT0iMTQuMDAiPkZhbHNlPC90ZXh0Pgo8L2c+CjwhLS0gcmVwbGFjZV9ldmVudHMxJiM0NTsmZ3Q7cmVwbGF5X2V2ZW50czEgLS0+CjxnIGlkPSJlZGdlMTEiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPnJlcGxhY2VfZXZlbnRzMSYjNDU7Jmd0O3JlcGxheV9ldmVudHMxPC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSJibGFjayIgZD0iTTM4MC4wNiwtNzIuOTlDNDAyLjQsLTYzLjE0IDQzMC43MiwtNTAuNjYgNDU0LjQ5LC00MC4xNyIvPgo8cG9seWdvbiBmaWxsPSJibGFjayIgc3Ryb2tlPSJibGFjayIgcG9pbnRzPSI0NTUuOTYsLTQzLjM1IDQ2My42OSwtMzYuMTEgNDUzLjEzLC0zNi45NSA0NTUuOTYsLTQzLjM1Ii8+CjwvZz4KPCEtLSByZXBsYXlfZXZlbnRzMSYjNDU7Jmd0O3JlYWRfZXZlbnRzMSAtLT4KPGcgaWQ9ImVkZ2UxMiIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+cmVwbGF5X2V2ZW50czEmIzQ1OyZndDtyZWFkX2V2ZW50czE8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9ImJsYWNrIiBkPSJNNTEzLjM3LC0zNi4xMUM1MzIuNzIsLTY4LjkzIDU2OC41OCwtMTQyLjIzIDU0MC41LC0xOTYgNTMzLjUyLC0yMDkuMzYgNTIxLjY2LC0yMjAuMTMgNTA5LjIxLC0yMjguNDgiLz4KPHBvbHlnb24gZmlsbD0iYmxhY2siIHN0cm9rZT0iYmxhY2siIHBvaW50cz0iNTA3LjE5LC0yMjUuNjIgNTAwLjU2LC0yMzMuODggNTEwLjksLTIzMS41NiA1MDcuMTksLTIyNS42MiIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSI1OTIiIHk9Ii0xMzAuOCIgZm9udC1mYW1pbHk9IlRpbWVzLHNlcmlmIiBmb250LXNpemU9IjE0LjAwIj5SZXBlYXQgZm9yZXZlcjwvdGV4dD4KPC9nPgo8L2c+Cjwvc3ZnPgo="/>
 </div>
 </div>
-
+</div>
+</div>
 </div>
 <div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
 </div><div class="inner_cell">
@@ -386,12 +212,9 @@
 <p>I made this as a systemd service on my laptop and it's been working great. There are some annoying things I want to fix later, like having to restart the service if you plug in a new keyboard, etc, but I'm pretty happy with what I have right now. It even works on console!</p>
 <p>Right now there isn't a nice way for others to install this, so that's another thing to do in my list.</p>
 <p>I hope you enjoyed my unusual solution to the key remapping problem on Linux.</p>
-
 </div>
 </div>
 </div>
- 
-
 
   </div>
   <script>
@@ -426,7 +249,6 @@
 
       </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js" integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous"></script>
   </body>
 </html>

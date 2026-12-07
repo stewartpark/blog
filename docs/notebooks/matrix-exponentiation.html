@@ -5,7 +5,7 @@
     <meta name="author" content="Stewart Park" />
     <meta name="keywords" content="algorithms,announcement,c-hjkl,convex hull trick,key remapping,matrix exponentiation,static website generator" />
     <title>Fast Fibonacci Sequence with Matrix Exponentiation | Stewart Park's Blog</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" integrity="sha384-xOolHFLEh07PJGoPkLv1IbcEPTNtaed2xpHsD9ESMhqIYd0nLMwNLD69Npy4HI+N" crossorigin="anonymous">
     <style type="text/css">
      html, body, .screen { height: 100%; }
      .screen { margin-left: 280px; }
@@ -60,7 +60,7 @@
        padding-left: 20px;
      }
     </style>
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.slim.min.js" integrity="sha384-5AkRS45j4ukf+JbWAfHL8P4onPA9p0KwwP7pUdjSQA3ss9edbJUJc/XcYAiheSSz" crossorigin="anonymous"></script>
   </head>
   <body>
     <div class="screen">
@@ -68,7 +68,7 @@
         <div class="info">
           <a href="/">
             <div class="name">Stewart's Blog</div>
-            <img src="https://avatars2.githubusercontent.com/u/388348" class="me" alt="" />
+            <img src="https://avatars.githubusercontent.com/u/388348" class="me" alt="" />
           </a>
           <div class="bio">
             <p>I'm Stewart Park, a self-taught software engineer, and this is where I write about random stuff.</p>
@@ -100,13 +100,16 @@
       </div>
       <div class="content">
         
-<script type="text/x-mathjax-config">
- MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$']]}});
+<script>
+ window.MathJax = {
+   tex: { inlineMath: [['$', '$']] },
+ };
 </script>
-<link rel="stylesheet" type="text/css" href="https://rawgit.com/richleland/pygments-css/master/friendly.css" />
-<script type="text/javascript" async
-        src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
-</script>
+<link rel="stylesheet" type="text/css" href="/assets/pygments.css" />
+<script id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"
+        integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei"
+        crossorigin="anonymous"></script>
 <style type="text/css">
  .cell .input, .cell .output_area { display: flex; flex-wrap: nowrap; }
  .cell .prompt { flex-basis: 70px; min-width: 70px; text-align: right; padding-right: 10px; font-family: monospace; }
@@ -135,46 +138,45 @@
   <div class="container">
     <div class="cell border-box-sizing code_cell rendered celltag_hidden">
 <div class="input">
-<div class="prompt input_prompt">In&nbsp;[&nbsp;]:</div>
+<div class="prompt input_prompt">In [ ]:</div>
 <div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="c1"># TITLE: Fast Fibonacci Sequence with Matrix Exponentiation</span>
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># TITLE: Fast Fibonacci Sequence with Matrix Exponentiation</span>
 <span class="c1"># COVER: https://i.imgur.com/VM8Y3MM.gif</span>
 <span class="c1"># DATE: 2020-07-12</span>
 <span class="c1"># TAGS: algorithms,matrix exponentiation</span>
 </pre></div>
-
-    </div>
 </div>
 </div>
-
+</div>
 </div>
 <div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <p>Matrix exponentiation is a technique that solves a linear recurrence relation in an $O(\log n)$ time, instead of $O(n)$.</p>
 <p>A linear recurrence relation is an equation that has the following form:</p>
-$$
+<p>$$
 x_n = c_1 x_{n-1} + c_2 x_{n-2} + \ldots + c_k x_{n-k}
-$$<p>A well known example of such relation is the Fibonacci sequence:</p>
-$$
+$$</p>
+<p>A well known example of such relation is the Fibonacci sequence:</p>
+<p>$$
 \begin{align*}
 F_0 &amp; = 0 \\
 F_1 &amp; = 1 \\
 F_n &amp; = F_{n-1} + F_{n-2}
 \end{align*}
-$$<p>So in this post, we're going to use the Fibonacci sequence as an example.</p>
+$$</p>
+<p>So in this post, we're going to use the Fibonacci sequence as an example.</p>
 <p>As you can see, to calculate $F_n$, you need to calculate all the previous values in the sequence, which makes its time complexity $O(n)$.</p>
-
 </div>
 </div>
 </div>
 <div class="cell border-box-sizing code_cell rendered">
 <div class="input">
-<div class="prompt input_prompt">In&nbsp;[1]:</div>
+<div class="prompt input_prompt">In [1]:</div>
 <div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">fib</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">fib</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
     <span class="n">F_0</span> <span class="o">=</span> <span class="mi">0</span>
     <span class="n">F_1</span> <span class="o">=</span> <span class="mi">1</span>
     <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">):</span>
@@ -182,30 +184,21 @@ $$<p>So in this post, we're going to use the Fibonacci sequence as an example.</
     <span class="k">return</span> <span class="n">F_1</span>
 <span class="o">%</span><span class="k">time</span> _ = fib(300_000)
 </pre></div>
-
-    </div>
 </div>
 </div>
-
+</div>
 <div class="output_wrapper">
 <div class="output">
-
-
 <div class="output_area">
-
-    <div class="prompt"></div>
-
-
+<div class="prompt"></div>
 <div class="output_subarea output_stream output_stdout output_text">
 <pre>CPU times: user 1.01 s, sys: 1.9 ms, total: 1.02 s
 Wall time: 1.02 s
 </pre>
 </div>
 </div>
-
 </div>
 </div>
-
 </div>
 <div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
 </div><div class="inner_cell">
@@ -215,10 +208,11 @@ Wall time: 1.02 s
 <li>Rewrite the linear recurrence relation into a matrix form (Matrix exponentiation)</li>
 <li>Calculate the exponential part in an $O(\log n)$ time (Divide-and-conquer algorithm)</li>
 </ul>
-<h2 id="Matrix-Exponentiation">Matrix Exponentiation<a class="anchor-link" href="#Matrix-Exponentiation">&#182;</a></h2><p>Recall the following equation of a linear recurrence relation:</p>
-$$
+<h2 id="Matrix-Exponentiation">Matrix Exponentiation<a class="anchor-link" href="#Matrix-Exponentiation">¶</a></h2><p>Recall the following equation of a linear recurrence relation:</p>
+<p>$$
 x_n = c_1 x_{n-1} + c_2 x_{n-2} + \ldots + c_k x_{n-k}
-$$<p>The goal here is to write an equation such that the following can be true:
+$$</p>
+<p>The goal here is to write an equation such that the following can be true:
 $$
 \begin{align*}
 \begin{bmatrix}
@@ -240,7 +234,7 @@ C
 \end{align*}
 $$</p>
 <p>Getting the matrix $C$ above is pretty trivial since its relation is linear. A linear recurrence relation can be rewritten with matrices as follows:</p>
-$$
+<p>$$
 \begin{align*}
 \begin{bmatrix}
   x_n \\
@@ -265,8 +259,9 @@ $$
   x_{n-(k+1)}
 \end{bmatrix}
 \end{align*}
-$$<p>Since now we have a matrix that makes our result matrix one $n$ forward, the below equation becomes also true:</p>
-$$
+$$</p>
+<p>Since now we have a matrix that makes our result matrix one $n$ forward, the below equation becomes also true:</p>
+<p>$$
 \begin{align*}
 \begin{bmatrix}
   x_n \\
@@ -322,9 +317,10 @@ $$
   x_{1}
 \end{bmatrix} 
 \end{align*}
-$$<p>In a linear recurrence relation, the necessary  initial values ${x_1, \ldots, x_k}$ are given. So if we know the value of $C^n$, we no longer require the previous values!</p>
+$$</p>
+<p>In a linear recurrence relation, the necessary  initial values ${x_1, \ldots, x_k}$ are given. So if we know the value of $C^n$, we no longer require the previous values!</p>
 <p>So if we plug our Fibonacci sequence example with the above, we get:</p>
-$$
+<p>$$
 \begin{align*}
 \begin{bmatrix}
   F_n \\
@@ -349,7 +345,7 @@ $$
   1
 \end{bmatrix}
 \end{align*}
-$$
+$$</p>
 </div>
 </div>
 </div>
@@ -357,25 +353,25 @@ $$
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <p>But as you can see, we still have to compute $n$ times to calculate $C^n$. That's why we have to talk about a way to calculate an exponential in a logarithmic time by using a divide-and-conquer algorithm.</p>
-<h2 id="Fast-Exponentiation">Fast Exponentiation<a class="anchor-link" href="#Fast-Exponentiation">&#182;</a></h2><p>The idea is very simple. Since matrix multiplication has associativity, we can divide the calculation as follows:</p>
-$$
+<h2 id="Fast-Exponentiation">Fast Exponentiation<a class="anchor-link" href="#Fast-Exponentiation">¶</a></h2><p>The idea is very simple. Since matrix multiplication has associativity, we can divide the calculation as follows:</p>
+<p>$$
 a^b = \begin{cases}
 1 &amp; \text{if $b = 0$} \\
 a^{b/2} a^{b/2} &amp; \text{if $b$ is an even number} \\
 a^{\lfloor b/2 \rfloor} a^{\lfloor b/2 \rfloor} a &amp; \text{if $b$ is an odd number}
 \end{cases}
-$$<p>With the above, instead of doing the multiplication $n$ times, you can do it only $\log_{2}{n}$ times, which makes it the time complexity of $O(\log n)$.</p>
+$$</p>
+<p>With the above, instead of doing the multiplication $n$ times, you can do it only $\log_{2}{n}$ times, which makes it the time complexity of $O(\log n)$.</p>
 <p>Here's the Python version of the above equation:</p>
-
 </div>
 </div>
 </div>
 <div class="cell border-box-sizing code_cell rendered">
 <div class="input">
-<div class="prompt input_prompt">In&nbsp;[2]:</div>
+<div class="prompt input_prompt">In [2]:</div>
 <div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">pow</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">pow</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">b</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="n">c</span> <span class="o">=</span> <span class="mi">1</span>
     <span class="k">else</span><span class="p">:</span>
@@ -387,78 +383,62 @@ $$<p>With the above, instead of doing the multiplication $n$ times, you can do i
 
 <span class="nb">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
 </pre></div>
-
-    </div>
 </div>
 </div>
-
+</div>
 <div class="output_wrapper">
 <div class="output">
-
-
 <div class="output_area">
-
-    <div class="prompt output_prompt">Out[2]:</div>
-
-
-
-
+<div class="prompt output_prompt">Out[2]:</div>
 <div class="output_text output_subarea output_execute_result">
 <pre>1024</pre>
 </div>
-
-</div>
-
 </div>
 </div>
-
+</div>
 </div>
 <div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h2 id="Fast-Fibonacci-Sequence">Fast Fibonacci Sequence<a class="anchor-link" href="#Fast-Fibonacci-Sequence">&#182;</a></h2><p>Now that we have all the tools we need in our hands, let's write a program that calculates the $n$th Fibonacci sequence number in an $O(\log n)$ time.</p>
+<h2 id="Fast-Fibonacci-Sequence">Fast Fibonacci Sequence<a class="anchor-link" href="#Fast-Fibonacci-Sequence">¶</a></h2><p>Now that we have all the tools we need in our hands, let's write a program that calculates the $n$th Fibonacci sequence number in an $O(\log n)$ time.</p>
 <p>Let's first define functions to calculate matrices in the equation. Of course, if you're not in a competitive programming setup, you can just use numpy.</p>
-
 </div>
 </div>
 </div>
 <div class="cell border-box-sizing code_cell rendered">
 <div class="input">
-<div class="prompt input_prompt">In&nbsp;[3]:</div>
+<div class="prompt input_prompt">In [3]:</div>
 <div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">matmul21</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">):</span>
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">matmul21</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">):</span>
     <span class="k">return</span> <span class="p">[</span>
         <span class="p">[</span><span class="n">A</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">B</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">A</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">B</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]],</span> 
         <span class="p">[</span><span class="n">A</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">B</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">A</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">B</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]]</span>
     <span class="p">]</span>
 
-<span class="k">def</span> <span class="nf">matmul22</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">matmul22</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">):</span>
     <span class="k">return</span> <span class="p">[</span>
         <span class="p">[</span><span class="n">A</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">B</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">A</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">B</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">A</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">B</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">A</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">B</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]],</span>
         <span class="p">[</span><span class="n">A</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">B</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="n">A</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">B</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">A</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">B</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="n">A</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">B</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]]</span>
     <span class="p">]</span>
 </pre></div>
-
-    </div>
 </div>
 </div>
-
+</div>
 </div>
 <div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <p>Let's write a power function that uses a divide-and-conquer algorithm:</p>
-
 </div>
 </div>
 </div>
 <div class="cell border-box-sizing code_cell rendered">
 <div class="input">
-<div class="prompt input_prompt">In&nbsp;[4]:</div>
+<div class="prompt input_prompt">In [4]:</div>
 <div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">matpow22</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">matpow22</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">b</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="n">c</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]]</span> <span class="c1"># 2x2 Identity matrix</span>
     <span class="k">else</span><span class="p">:</span>
@@ -468,70 +448,55 @@ $$<p>With the above, instead of doing the multiplication $n$ times, you can do i
             <span class="n">c</span> <span class="o">=</span> <span class="n">matmul22</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="n">a</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">c</span>
 </pre></div>
-
-    </div>
 </div>
 </div>
-
+</div>
 </div>
 <div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <p>And now the Fibonacci sequence computation part is just simply:</p>
-
 </div>
 </div>
 </div>
 <div class="cell border-box-sizing code_cell rendered">
 <div class="input">
-<div class="prompt input_prompt">In&nbsp;[5]:</div>
+<div class="prompt input_prompt">In [5]:</div>
 <div class="inner_cell">
-    <div class="input_area">
-<div class=" highlight hl-ipython3"><pre><span></span><span class="n">C</span>         <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
+<div class="input_area">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">C</span>         <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span>
              <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]]</span>
 <span class="n">F_initial</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">],</span>
              <span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
 
-<span class="k">def</span> <span class="nf">fib_fast</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">fib_fast</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
     <span class="k">return</span> <span class="n">matmul21</span><span class="p">(</span><span class="n">matpow22</span><span class="p">(</span><span class="n">C</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span> <span class="n">F_initial</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
 
 <span class="o">%</span><span class="k">time</span> _ = fib_fast(300_000)
 </pre></div>
-
-    </div>
 </div>
 </div>
-
+</div>
 <div class="output_wrapper">
 <div class="output">
-
-
 <div class="output_area">
-
-    <div class="prompt"></div>
-
-
+<div class="prompt"></div>
 <div class="output_subarea output_stream output_stdout output_text">
 <pre>CPU times: user 45.5 ms, sys: 1.04 ms, total: 46.6 ms
 Wall time: 45.5 ms
 </pre>
 </div>
 </div>
-
 </div>
 </div>
-
 </div>
 <div class="cell border-box-sizing text_cell rendered"><div class="prompt input_prompt">
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <p>~1100ms -&gt; ~50ms!</p>
-
 </div>
 </div>
 </div>
- 
-
 
   </div>
   <script>
@@ -566,7 +531,6 @@ Wall time: 45.5 ms
 
       </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js" integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-Fy6S3B9q64WdZWQUiU+q4/2Lc9npb8tCaSX9FK7E8HnRr0Jz8D6OP9dO5Vg3Q9ct" crossorigin="anonymous"></script>
   </body>
 </html>
